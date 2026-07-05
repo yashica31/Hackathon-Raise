@@ -1,0 +1,34 @@
+# Backend
+fastapi
+uvicorn[standard]
+python-multipart
+pydantic
+
+# RAG core
+numpy
+faiss-cpu
+sentence-transformers
+
+# File parsing
+pymupdf          # PDF
+python-docx       # Word
+python-pptx       # PowerPoint
+pandas            # CSV / XLSX
+openpyxl          # XLSX engine for pandas
+pytesseract       # Images (OCR) -- also needs the system Tesseract binary, see README
+pillow            # Images
+
+# Format conversion
+pdf2docx          # PDF -> DOCX (pure Python, no external binary needed)
+# NOTE: LibreOffice is NOT a pip package. It's a real desktop application
+# that the converter shells out to for Office <-> PDF conversions
+# (docx/pptx/xlsx -> pdf and back). Install it separately:
+#   macOS:   brew install --cask libreoffice
+#   Linux:   sudo apt install libreoffice
+#   Windows: download from libreoffice.org
+# Then make sure the `soffice` command is on your PATH, or set
+# PKW_LIBREOFFICE_PATH to its full path (e.g. on macOS it's usually
+# /Applications/LibreOffice.app/Contents/MacOS/soffice).
+
+# LLM call (Ollama's HTTP API)
+requests

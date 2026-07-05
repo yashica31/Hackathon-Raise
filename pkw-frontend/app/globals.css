@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background-color: #12151C;
+  color: #E8E6DF;
+}
+
+* {
+  scrollbar-color: #2A2F3B #12151C;
+  scrollbar-width: thin;
+}
+
+:focus-visible {
+  outline: 2px solid #C89B3C;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.bg-grain {
+  background-image: radial-gradient(circle at 1px 1px, rgba(18, 21, 28, 0.06) 1px, transparent 0);
+  background-size: 3px 3px;
+}
+
+.perforated {
+  background-image: repeating-linear-gradient(
+    to right,
+    currentColor 0,
+    currentColor 4px,
+    transparent 4px,
+    transparent 10px
+  );
+  height: 1px;
+  opacity: 0.35;
+}
+
+.stamp {
+  transform: rotate(-3deg);
+  letter-spacing: 0.08em;
+}
+
+.stamp:nth-of-type(3n) {
+  transform: rotate(2deg);
+}
+
+.corner-frame {
+  position: relative;
+  background-image:
+    linear-gradient(to right, currentColor 1.5px, transparent 1.5px),
+    linear-gradient(to bottom, currentColor 1.5px, transparent 1.5px),
+    linear-gradient(to left, currentColor 1.5px, transparent 1.5px),
+    linear-gradient(to bottom, currentColor 1.5px, transparent 1.5px),
+    linear-gradient(to right, currentColor 1.5px, transparent 1.5px),
+    linear-gradient(to top, currentColor 1.5px, transparent 1.5px),
+    linear-gradient(to left, currentColor 1.5px, transparent 1.5px),
+    linear-gradient(to top, currentColor 1.5px, transparent 1.5px);
+  background-size: 20px 20px;
+  background-repeat: no-repeat;
+  background-position:
+    top left, top left,
+    top right, top right,
+    bottom right, bottom right,
+    bottom left, bottom left;
+}
+
+.rail {
+  position: relative;
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    currentColor 12%,
+    currentColor 88%,
+    transparent
+  );
+  opacity: 0.45;
+}
+
+.rail::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    to right,
+    currentColor 0,
+    currentColor 1px,
+    transparent 1px,
+    transparent 14px
+  );
+  opacity: 0.7;
+}
+
+.guide-tab {
+  background-color: #EDE7DA;
+  color: #20232B;
+  box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(0, 0, 0, 0.25);
+}
+
+.ruled {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 21px,
+    rgba(232, 230, 223, 0.06) 21px,
+    rgba(232, 230, 223, 0.06) 22px
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* NEW: the drawer illustration - a cross-section of an open catalog  */
+/* drawer, seen from the front. This is the one elaborate element the */
+/* whole hero is built around; everything near it stays quiet.        */
+/* ------------------------------------------------------------------ */
+
+.drawer-panel {
+  position: relative;
+  background: linear-gradient(180deg, #171B24 0%, #12151C 100%);
+  border: 1px solid rgba(200, 155, 60, 0.14);
+  border-radius: 6px;
+  box-shadow:
+    inset 0 2px 14px rgba(0, 0, 0, 0.65),
+    0 24px 48px -24px rgba(0, 0, 0, 0.75);
+}
+
+.drawer-pull {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48px;
+  height: 22px;
+  border-radius: 0 0 11px 11px;
+  background: linear-gradient(180deg, #E0B75B 0%, #8F6F2C 100%);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+.wood-grain {
+  background-image: repeating-linear-gradient(
+    100deg,
+    rgba(232, 230, 223, 0.025) 0px,
+    rgba(232, 230, 223, 0.025) 2px,
+    transparent 2px,
+    transparent 7px
+  );
+}
+
+/* Small brass screws in the drawer's corners - a tiny hardware detail
+   that sells the "real object" illusion at a glance. */
+.drawer-screw {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #E0B75B, #6B5322 80%);
+}
